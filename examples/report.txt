@@ -1,0 +1,31 @@
+MCP Contract Inspector | 0 error · 3 breaking · 2 review · 2 info
+
+[BREAKING] current_revision (diff)
+  tool.removed: Previously declared tool is missing.
+  /name
+
+[BREAKING] lookup_catalog (diff)
+  schema.required: Field presence guarantee changed.
+  /inputSchema/required/category
+
+[BREAKING] lookup_catalog (diff)
+  schema.values: Enum/const domain changed.
+  /outputSchema/properties/state
+
+[REVIEW] lookup_catalog (diff)
+  tool.metadata: Tool metadata changed. Claims are not verified.
+  /annotations
+
+[REVIEW] lookup_catalog (diff)
+  schema.property: Property declaration added or removed.
+  /inputSchema/properties/category
+
+[INFO] lookup_catalog (after)
+  annotation.untrusted: Hints are unverified claims, never permission or proof of behavior.
+  /annotations
+
+[INFO] lookup_catalog (before)
+  annotation.untrusted: Hints are unverified claims, never permission or proof of behavior.
+  /annotations
+
+Static findings only. No tool was executed; no safety or compatibility is guaranteed.

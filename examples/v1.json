@@ -1,0 +1,12 @@
+{
+  "tools": [
+    {
+      "name": "lookup_catalog",
+      "description": "Look up a fictional catalog entry",
+      "inputSchema": {"type":"object","properties":{"key":{"type":"string"}},"required":["key"]},
+      "outputSchema": {"type":"object","properties":{"state":{"enum":["ready","pending"]}},"required":["state"]},
+      "annotations":{"readOnlyHint":true}
+    },
+    { "name":"current_revision", "inputSchema":{"type":"object","additionalProperties":false} }
+  ]
+}
