@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import unicodedata
 
+from .html_report import render_html
 from . import __version__
 from .core import inspect, compare
 
@@ -69,7 +70,7 @@ def main(argv=None):
         p.add_argument("before")
         if name=="diff":
             p.add_argument("after")
-        p.add_argument("--format",choices=("text","json"),default="text")
+        p.add_argument("--format",choices=("text","json","html"),default="text")
         p.add_argument("--fail-on",choices=("breaking","review","never"),default="breaking")
     args=cli.parse_args(argv)
     try:
@@ -78,7 +79,7 @@ def main(argv=None):
     except (OSError,ValueError,RecursionError) as e:
         print("mcp-inspector: "+clean(str(e)),file=sys.stderr)
         return 2
-    print(json.dumps(result,ensure_ascii=True,indent=2) if args.format=="json" else render(result))
+    print(json.dumps(result,ensure_ascii=True,indent=2) if args.format=="json" else render_html(result) if args.format=="html" else render(result))
     counts=result["summary"]
     if counts["error"]:
         return 2

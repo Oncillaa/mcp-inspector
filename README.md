@@ -1,3 +1,5 @@
+![Oncilla Midnight • mcp-inspector](docs/header.svg)
+
 # MCP Contract Inspector
 
 **Know what changed in a tool catalog before connecting a client.**
@@ -5,6 +7,18 @@
 A small, dependency-free Python CLI that inspects saved MCP tool definitions and compares two exports for compatibility changes. It never connects to a server, loads a resource, follows a schema reference, invokes a tool, or sends anything to an LLM.
 
 [Русский README →](README.ru.md)
+
+## Visual report
+
+![Real desktop screenshot of the bundled synthetic example](docs/screenshot.png)
+
+Generate a standalone HTML file and open it in your browser:
+
+```sh
+python -m mcp_inspector diff examples/v1.json examples/v2.json --format html --fail-on never > report.html
+```
+
+Filter findings by severity, search rules/names/paths, and review the exact counts even offline. The HTML report uses the same analysis and exit thresholds as the terminal and JSON output; it contains no external assets, analytics or remote requests. [Download the included sample HTML](examples/report.html) and open it locally, or view the [mobile screenshot](docs/screenshot-mobile.png). All screenshots are from the actual generated report using bundled fictional inputs. Review real input-derived report content before sharing.
 
 ## 30-second example
 
