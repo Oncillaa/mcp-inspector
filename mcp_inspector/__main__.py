@@ -61,7 +61,17 @@ def render(result):
     return "\n".join(lines)
 
 
+def _configure_output():
+    """Use UTF-8 for pipes and files, without changing an interactive console."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        isatty = getattr(stream, "isatty", None)
+        if callable(reconfigure) and callable(isatty) and not isatty():
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv=None):
+    _configure_output()
     cli=argparse.ArgumentParser(description="Review local MCP tool-definition exports. Never connects to an MCP server.")
     cli.add_argument("--version",action="version",version=__version__)
     sub=cli.add_subparsers(dest="mode",required=True)

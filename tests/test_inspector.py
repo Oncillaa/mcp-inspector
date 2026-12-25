@@ -1,4 +1,7 @@
+import contextlib
 import copy
+import io
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -7,6 +10,7 @@ import tempfile
 import unittest
 
 from mcp_inspector.core import compare, inspect
+from mcp_inspector.__main__ import main
 
 ROOT=Path(__file__).resolve().parents[1]
 A=ROOT/"examples/v1.json"
@@ -137,7 +141,7 @@ class Inspect(unittest.TestCase):
         self.assertFalse(compare([a,b],[b,a])["findings"])
 
     def test_fixtures(self):
-        r=compare(json.loads(A.read_text()),json.loads(B.read_text()))
+        r=compare(json.loads(A.read_text(encoding="utf-8")),json.loads(B.read_text(encoding="utf-8")))
         self.assertEqual(r["summary"],{"error":0,"breaking":3,"review":2,"info":2})
 
 
@@ -146,10 +150,28 @@ def run(*a):
 
 
 class CLI(unittest.TestCase):
+    def test_utf8_redirected_even_with_cp1252(self):
+        env = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+        cmd = [sys.executable, "-m", "mcp_inspector", "diff", str(A), str(B)]
+        result = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout.decode("utf-8").splitlines(), (ROOT/"examples/report.txt").read_text(encoding="utf-8").splitlines())
+        self.assertIn("·".encode("utf-8"), result.stdout)
+        error = subprocess.run([*cmd, "--unknown-猫"], cwd=ROOT, env=env, capture_output=True)
+        self.assertEqual(error.returncode, 2)
+        self.assertIn("猫", error.stderr.decode("utf-8"))
+
+    def test_stringio_streams_supported(self):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            self.assertEqual(main(["diff", str(A), str(B)]), 1)
+        self.assertIn("·", out.getvalue())
+        self.assertEqual(err.getvalue(), "")
+
     def test_golden(self):
         r=run("diff",A,B)
         self.assertEqual(r.returncode,1)
-        self.assertEqual(r.stdout,(ROOT/"examples/report.txt").read_text())
+        self.assertEqual(r.stdout,(ROOT/"examples/report.txt").read_text(encoding="utf-8"))
 
     def test_json(self):
         r=run("diff",A,B,"--format","json","--fail-on","never")
@@ -159,7 +181,7 @@ class CLI(unittest.TestCase):
     def test_review_gate(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"test.json"
-            p.write_text(json.dumps([tool({"$ref":"file:///not-read"})]))
+            p.write_text(json.dumps([tool({"$ref":"file:///not-read"})]), encoding="utf-8")
             self.assertEqual(run("inspect",p).returncode,0)
             self.assertEqual(run("inspect",p,"--fail-on","review").returncode,1)
 
@@ -167,11 +189,11 @@ class CLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"test.json"
             for content in ('{"tools":[],"tools":[]}', '{"n":NaN}', '{"n":1e9999}'):
-                p.write_text(content)
+                p.write_text(content, encoding="utf-8")
                 r=run("inspect",p)
                 self.assertEqual(r.returncode,2)
                 self.assertFalse(r.stdout)
-            p.write_text(json.dumps([tool(),tool()]))
+            p.write_text(json.dumps([tool(),tool()]), encoding="utf-8")
             r=run("inspect",p,"--format","json","--fail-on","never")
             self.assertEqual(r.returncode,2)
             self.assertEqual(json.loads(r.stdout)["summary"]["error"],1)
@@ -183,7 +205,7 @@ class CLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             a,b=Path(td)/"a.json",Path(td)/"b.json"
             def write(p,value,key="const"):
-                p.write_text('{"tools":[{"name":"n","inputSchema":{"type":"object","properties":{"n":{"'+key+'":'+value+'}}}}]}')
+                p.write_text('{"tools":[{"name":"n","inputSchema":{"type":"object","properties":{"n":{"'+key+'":'+value+'}}}}]}', encoding="utf-8")
             x,y="9007199254740992.0","9007199254740993.0"
             write(a,x); write(b,y)
             r=run("diff",a,b,"--format","json")
@@ -200,7 +222,7 @@ class CLI(unittest.TestCase):
     def test_terminal_control_escaped(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"test.json"
-            p.write_text(json.dumps([{**tool(),"name":"\x1b[31m"}]))
+            p.write_text(json.dumps([{**tool(),"name":"\x1b[31m"}]), encoding="utf-8")
             r=run("inspect",p)
             self.assertNotIn("\x1b",r.stdout)
             self.assertIn("name.portability",r.stdout)
