@@ -8,6 +8,8 @@ A small, dependency-free Python CLI that inspects saved MCP tool definitions and
 
 [Русский README →](README.ru.md)
 
+[Portable startup instructions (Windows/Linux)](START-HERE.md)
+
 ## Visual report
 
 ![Real desktop screenshot of the bundled synthetic example](docs/screenshot.png)
