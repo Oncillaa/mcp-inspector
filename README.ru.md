@@ -1,5 +1,7 @@
 ![Oncilla Midnight • mcp-inspector](docs/header.svg)
 
+**[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/mcp-inspector/index.html)** · **[Скачать релиз v0.2.0](https://github.com/Oncillaa/mcp-inspector/releases/tag/v0.2.0)** · [Автоматические тесты](https://github.com/Oncillaa/mcp-inspector/actions/workflows/test.yml)
+
 # MCP Contract Inspector
 
 Локальная проверка контрактов инструментов MCP. Если обновление сервера удалило инструмент, добавило обязательный параметр или расширило список возможных ответов, CLI покажет изменение ещё до подключения клиента. [English →](README.md)

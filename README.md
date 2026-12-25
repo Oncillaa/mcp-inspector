@@ -1,5 +1,7 @@
 ![Oncilla Midnight • mcp-inspector](docs/header.svg)
 
+**[Interactive sample report](https://oncillaa.github.io/mcp-inspector/index.html)** · **[Download release v0.2.0](https://github.com/Oncillaa/mcp-inspector/releases/tag/v0.2.0)** · [CI tests](https://github.com/Oncillaa/mcp-inspector/actions/workflows/test.yml)
+
 # MCP Contract Inspector
 
 **Know what changed in a tool catalog before connecting a client.**
