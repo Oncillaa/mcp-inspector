@@ -1,4 +1,4 @@
-![MCP Contract Inspector — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+![MCP Inspector · ONCILLA Night Lab](docs/brand/cover.jpg)
 
 **[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/mcp-inspector/index.html)** · **[Скачать релиз v0.2.0](https://github.com/Oncillaa/mcp-inspector/releases/tag/v0.2.0)** · [Автоматические тесты](https://github.com/Oncillaa/mcp-inspector/actions/workflows/test.yml)
 

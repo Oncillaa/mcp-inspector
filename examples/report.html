@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y6TE19BVmclzgcOJ8Ynzqp3UMLKxoHCB0f61NmEQ8IQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>MCP Contract Inspector | Local report</title><style>
-:root{color-scheme:dark;--bg:#0a0e16;--panel:#121c2d;--line:#25354b;--muted:#91a5bd;--text:#e9eff8;--blue:#59a5fa;--red:#f8949d;--gold:#e5c181}
+:root{color-scheme:dark;--bg: #0a1119;--panel: #0f1923;--line: #344d59;--muted: #bbcbd1;--text: #edf4f5;--blue: #a4d6e0;--red:#f8949d;--gold: #e8bc83}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;color:var(--text);background:var(--bg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -54,6 +54,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .notice strong{color:var(--text)}
 @media(max-width:700px){.frame{padding:0 20px}.top .frame{align-items:flex-start}.top .stamp{font-size:9px;white-space:normal;text-align:right}.brand{font-size:10px;letter-spacing:.12em}.brand-mark{height:25px;width:25px;font-size:16px}.hero{display:block}.state{margin-top:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px;border:0;border-top:1px solid var(--line)}.stat:nth-child(odd){border-right:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:last-child:nth-child(odd){grid-column:1/-1;border-right:0}.stat-value{font-size:29px}.stat-name{font-size:10px}.stat-label{font-size:11px}main.frame{padding-top:28px}.controls{display:block}.search{margin-top:8px;width:100%}.finding{display:block;padding:15px}.index{display:none}.badge{margin-bottom:8px}.finding-head{display:block}.rule,.source{display:block;margin-top:3px}.path{font-size:11px}.section-heading{margin-top:25px}}
 @media print{body{background:#fff;color:#152336}.frame{max-width:none;padding:0 12px}.top,.stats,.findings,.notice{border-color:#919db0}.stats,.findings,.path,.state{background:#fff;color:#142135}.description,.stat-label,.rule,.source,.index,.notice,.path,.brand{color:#253d54}.controls{display:none}.finding{break-inside:avoid}.finding p{color:#233b52}.breaking,.error{color:#9e243a}.review{color:#765000}.info{color:#0d4c95}.total{color:#142135}.notice strong{color:#142135}.finding[hidden]{display:grid!important}}
+
+/* ONCILLA / Night Lab */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  header.top, header:not(.hero), .top {
+    background: rgba(9, 17, 26, .91);
+    border-color: #344d59;
+  }
+  h1 { color: #edf4f5; font-weight: 780; letter-spacing: -.045em; }
+  .eyebrow, .kicker { color: #a4d6e0; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+
+@media screen {
+  html { background: linear-gradient(135deg, #0a1119 30%, #112530) fixed; }
+}
 </style></head>
 <body><header class="top"><div class="frame"><div class="brand"><span class="brand-mark" aria-hidden="true">O</span>ONCILLA / WORKBENCH</div><div class="stamp">Local report &nbsp; / &nbsp; Offline</div></div></header>
 <main class="frame"><section class="hero"><div><div class="eyebrow">MCP TOOL CATALOGS / STATIC REVIEW</div><h1>MCP Contract Inspector</h1><p class="description">Inspect saved tool definitions and compare two local MCP exports for compatibility changes.</p></div><div class="state"><span class="dot"></span>Breaking findings detected</div></section>
